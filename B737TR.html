@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEOS B737 Type Rating Quiz System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #003366;
+            --primary-light: #004d99;
+            --primary-dark: #001f4d;
+            --accent: #0099cc;
+            --accent-light: #33b3e6;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --gray-light: #f8f9fa;
+            --gray-border: #e1e8ed;
+            --text-dark: #1a1a1a;
+            --text-muted: #666;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #ffffff;
+            color: var(--text-dark);
+            line-height: 1.6;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header/Navigation */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 51, 102, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-svg {
+            width: 60px;
+            height: 50px;
+            min-width: 60px;
+            flex-shrink: 0;
+        }
+
+        .logo-image {
+            height: 50px;
+            min-width: 50px;
+            flex-shrink: 0;
+            width: auto;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            justify-content: center;
+        }
+
+        .logo-airline {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            line-height: 1.2;
+            white-space: nowrap;
+            color: white;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .nav-info {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Main Content */
+        .main-content {
+            min-height: calc(100vh - 80px);
+            padding: 60px 0;
+        }
+
+        /* Home Screen */
+        .home-screen {
+            margin: 0 auto;
+            max-width: 520px;
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .welcome-section h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .welcome-section .subtitle {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .welcome-section .authors {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        .welcome-section .tagline {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: white;
+            border: 1px solid var(--gray-border);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            margin-bottom: 40px;
+        }
+
+        .form-card h2 {
+            font-size: 20px;
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--gray-border);
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            background: #fff;
+            color: var(--text-dark);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 153, 204, 0.1);
+            background: #fafbfc;
+        }
+
+        input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Checkbox Group */
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .mode-toggle {
+            display: flex;
+            gap: 10px;
+        }
+
+        .mode-option {
+            flex: 1;
+            border: 1px solid var(--gray-border);
+            border-radius: 8px;
+            padding: 10px 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: none;
+            letter-spacing: normal;
+            color: var(--text-dark);
+            user-select: none;
+        }
+
+        .mode-option input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .mode-option.active {
+            border-color: var(--accent);
+            background: rgba(0, 153, 204, 0.06);
+        }
+
+        .study-feedback {
+            margin-top: 16px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--gray-border);
+            background: var(--gray-light);
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .study-feedback.correct {
+            border-color: var(--success);
+            color: var(--success);
+            background: rgba(46, 204, 113, 0.08);
+        }
+
+        .study-feedback.incorrect {
+            border-color: var(--danger);
+            color: var(--danger);
+            background: rgba(231, 76, 60, 0.08);
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            text-transform: none;
+            letter-spacing: normal;
+            margin: 0;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+
+        /* Slider */
+        .slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--gray-border);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+            margin: 16px 0 8px 0;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 153, 204, 0.3);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 8px rgba(0, 153, 204, 0.3);
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-block;
+            text-align: center;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background: var(--primary-light);
+            box-shadow: 0 8px 20px rgba(0, 51, 102, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            background: var(--primary);
+        }
+
+        .btn-secondary {
+            background: var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-light);
+            box-shadow: 0 8px 20px rgba(0, 153, 204, 0.15);
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-success:hover {
+            background: #27ae60;
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.15);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn-group .btn {
+            flex: 1;
+            width: 100%;
+            margin: 0;
+        }
+
+        /* Info Box */
+        .info-section {
+            background: var(--gray-light);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 24px;
+            margin-top: 40px;
+        }
+
+        .info-section h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-section ul {
+            list-style: none;
+        }
+
+        .info-section li {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .info-section li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        /* Quiz Screen */
+        .quiz-screen {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            background: white;
+            border: 1px solid var(--gray-border);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .quiz-title {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: var(--gray-light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+            margin-bottom: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00bcd4 0%, #0099cc 50%, #003366 100%);
+            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 153, 204, 0.4);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            border-radius: 10px;
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .question-card {
+            background: white;
+            border: 1px solid var(--gray-border);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            margin-bottom: 32px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary);
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 18px 20px;
+            border: 2px solid var(--gray-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .option:hover {
+            border-color: var(--accent);
+            background: rgba(0, 153, 204, 0.02);
+            box-shadow: 0 2px 8px rgba(0, 153, 204, 0.08);
+        }
+
+        .option.selected {
+            border-color: var(--accent);
+            background: rgba(0, 153, 204, 0.05);
+            color: var(--primary);
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0, 153, 204, 0.1);
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: rgba(46, 204, 113, 0.05);
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .option.incorrect {
+            border-color: var(--danger);
+            background: rgba(231, 76, 60, 0.05);
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .button-group .btn {
+            flex: 1;
+        }
+
+        /* Results Screen */
+        .results-screen {
+            display: none;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .results-card {
+            background: white;
+            border: 1px solid var(--gray-border);
+            border-radius: 12px;
+            padding: 50px 40px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            margin-bottom: 32px;
+        }
+
+        .results-card h2 {
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 32px;
+            font-weight: 700;
+        }
+
+        .score-circle {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 32px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 8px 24px rgba(0, 51, 102, 0.15);
+        }
+
+        .score-number {
+            font-size: 48px;
+            font-weight: 700;
+        }
+
+        .score-total {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .percentage {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 24px 0;
+        }
+
+        .status {
+            font-size: 20px;
+            font-weight: 700;
+            padding: 16px 24px;
+            border-radius: 8px;
+            margin: 24px 0;
+            display: inline-block;
+        }
+
+        .status.passed {
+            color: var(--success);
+            background: rgba(46, 204, 113, 0.1);
+            border: 2px solid var(--success);
+        }
+
+        .status.failed {
+            color: var(--danger);
+            background: rgba(231, 76, 60, 0.1);
+            border: 2px solid var(--danger);
+        }
+
+        .stats {
+            background: var(--gray-light);
+            border-radius: 8px;
+            padding: 24px;
+            text-align: left;
+            margin: 32px 0;
+        }
+
+        .review-section {
+            margin-top: 28px;
+            text-align: left;
+        }
+
+        .review-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .review-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 420px;
+            overflow: auto;
+            padding-right: 4px;
+        }
+
+        .review-item {
+            border: 1px solid var(--gray-border);
+            border-radius: 8px;
+            padding: 12px;
+            background: #fff;
+        }
+
+        .review-item.correct {
+            border-color: var(--success);
+            background: rgba(46, 204, 113, 0.07);
+        }
+
+        .review-item.incorrect {
+            border-color: var(--danger);
+            background: rgba(231, 76, 60, 0.07);
+        }
+
+        .review-item.unanswered {
+            border-color: var(--warning);
+            background: rgba(243, 156, 18, 0.07);
+        }
+
+        .review-question {
+            font-size: 14px;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .review-meta {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .review-status {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 999px;
+            color: #fff;
+        }
+
+        .review-status.correct {
+            background: var(--success);
+        }
+
+        .review-status.incorrect {
+            background: var(--danger);
+        }
+
+        .review-status.unanswered {
+            background: var(--warning);
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-border);
+            font-size: 14px;
+        }
+
+        .stats-row:last-child {
+            border-bottom: none;
+        }
+
+        .stats-label {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .stats-value {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        /* Error Box */
+        .error {
+            display: none;
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--danger);
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--danger);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-card, .question-card, .results-card {
+            animation: slideUp 0.3s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .welcome-section h1 {
+                font-size: 32px;
+            }
+
+            .form-card, .question-card, .results-card {
+                padding: 24px;
+            }
+
+            .question-text {
+                font-size: 18px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button-group .btn {
+                width: 100%;
+            }
+
+            .score-circle {
+                width: 120px;
+                height: 120px;
+            }
+
+            .score-number {
+                font-size: 36px;
+            }
+
+            .percentage {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="neos.png" alt="NEOS Logo" class="logo-image">
+                <div class="logo-text">
+                    <div class="logo-airline">B737 Type Rating</div>
+                </div>
+            </div>
+            <div class="nav-info">Interactive Qualification System</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <div class="error" id="errorBox"></div>
+
+            <!-- HOME SCREEN -->
+            <div id="homeScreen" class="home-screen">
+                <div class="welcome-section">
+                    <div class="tagline">Welcome to</div>
+                    <h1>B737 Type Rating</h1>
+                    <div class="authors">By pilots Eligio Vescono &amp; Ares Luciani</div>
+                </div>
+
+                <div class="form-card">
+                    <h2>Accedi al Quiz</h2>
+
+                    <div class="form-group">
+                        <label for="pilotName">Nome e Cognome Pilota *</label>
+                        <input type="text" id="pilotName" placeholder="Inserisci il tuo nome completo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Modalita *</label>
+                        <div class="mode-toggle" id="modeToggle">
+                            <label class="mode-option active" id="modeStudyLabel">
+                                <input type="radio" name="quizMode" value="study" checked>
+                                STUDY MODE
+                            </label>
+                            <label class="mode-option" id="modeExamLabel">
+                                <input type="radio" name="quizMode" value="exam">
+                                EXAM MODE
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="examQuestionCountGroup" style="display: none;">
+                        <label for="examQuestionCount">Numero domande (EXAM MODE)</label>
+                        <input type="number" id="examQuestionCount" min="1" step="1" value="30">
+                    </div>
+
+                    <div class="form-group">
+                        <label style="margin: 0 0 12px 0;">Categorie (obbligatorie)</label>
+                        <div class="checkbox-group" id="categoriesContainer"></div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="startQuiz()">Inizia il Quiz</button>
+                </div>
+            </div>
+
+            <!-- QUIZ SCREEN -->
+            <div id="quizScreen" class="quiz-screen">
+                <div class="quiz-header">
+                    <div class="quiz-title">Domanda <span id="questionNumber">1</span> di <span id="totalQuestions">10</span></div>
+                    
+                    <div class="progress-info">
+                        <span id="answeredCount">Risposte: 0/10</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-text" id="questionText">Caricamento domande...</div>
+                    <div class="options" id="optionsContainer"></div>
+                    <div id="studyFeedback" class="study-feedback"></div>
+                </div>
+
+                <div class="button-group">
+                    <button id="prevBtn" class="btn" onclick="previousQuestion()" disabled>← Precedente</button>
+                    <button id="nextBtn" class="btn btn-secondary" onclick="nextQuestion()">Successiva →</button>
+                    <button id="completeBtn" class="btn btn-success" onclick="completeQuiz()" style="display: none;">Completa Quiz ✓</button>
+                </div>
+            </div>
+
+            <!-- RESULTS SCREEN -->
+            <div id="resultsScreen" class="results-screen">
+                <div class="results-card">
+                    <h2>Quiz Completato</h2>
+                    
+                    <div class="score-circle">
+                        <div class="score-number" id="scoreDisplay">0</div>
+                        <div class="score-total" id="scoreTotalDisplay">di 0</div>
+                    </div>
+                    
+                    <div class="percentage" id="percentageDisplay">0%</div>
+                    
+                    <div class="status" id="statusDisplay">Risultato</div>
+
+                    <div class="stats">
+                        <div class="stats-row">
+                            <span class="stats-label">Nome Pilota:</span>
+                            <span class="stats-value" id="resultPilotName">-</span>
+                        </div>
+                        <div class="stats-row">
+                            <span class="stats-label">Categoria:</span>
+                            <span class="stats-value" id="resultCategory">Tutte</span>
+                        </div>
+                        <div class="stats-row">
+                            <span class="stats-label">Data e Ora:</span>
+                            <span class="stats-value" id="resultDateTime">-</span>
+                        </div>
+                        <div class="stats-row">
+                            <span class="stats-label">Valutazione:</span>
+                            <span class="stats-value" id="resultEvaluation">-</span>
+                        </div>
+                    </div>
+
+                    <div class="review-section">
+                        <div class="review-title">Revisione Domande</div>
+                        <div id="reviewList" class="review-list"></div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="returnHome()">Torna alla Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./data/737_questions.js"></script>
+    <script>
+        // Dati globali
+        let allQuestions = [];
+        let quizQuestions = [];
+        let currentQuestionIndex = 0;
+        let selectedAnswers = {};
+        let pilotName = '';
+        let selectedCategory = '';
+        let quizMode = 'study';
+        let requestedQuestionCount = null;
+        let quizStartTime = null;
+        const DEFAULT_CATEGORIES = [
+            'Aeroplane General',
+            'Air system',
+            'ANTI-ICE / RAIN',
+            'Automatic flight',
+            'Communications',
+            'Dangerous Goods',
+            'Electrical',
+            'Engines / APU',
+            'Fire protection',
+            'Flight Controls',
+            'Flight instrument display',
+            'Flight management, navigation',
+            'Fuel',
+            'General basic',
+            'Hydraulics',
+            'Landing gear',
+            'Limitations',
+            'Load balance and servicing',
+            'LONG HAUL - ETOPS',
+            'Low visibility operations',
+            'Performance and flight planning',
+            'RVSM / B- RNAV',
+            'Safety',
+            'Warning System'
+        ];
+
+        // Inserisci qui l'URL della tua Web App di Google Apps Script.
+        // Esempio: https://script.google.com/macros/s/AKfycb.../exec
+        const GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxC1bxmZeL4qUqmN9qm3r0Tg63sYzaSJtuIp-Y88rJezyhRChU9EUJus7an3SS6Gfib/exec';
+        
+        // Carica le domande all'avvio
+        window.addEventListener('load', function() {
+            loadQuestions();
+            setupModeToggle();
+        });
+
+        function setupModeToggle() {
+            const modeRadios = document.querySelectorAll('input[name="quizMode"]');
+            modeRadios.forEach(radio => {
+                radio.addEventListener('change', () => {
+                    updateModeUI();
+                });
+            });
+            updateModeUI();
+        }
+
+        function updateModeUI() {
+            const selectedMode = document.querySelector('input[name="quizMode"]:checked')?.value || 'study';
+            const isExam = selectedMode === 'exam';
+
+            document.getElementById('modeStudyLabel').classList.toggle('active', !isExam);
+            document.getElementById('modeExamLabel').classList.toggle('active', isExam);
+            document.getElementById('examQuestionCountGroup').style.display = isExam ? 'block' : 'none';
+        }
+
+        async function loadQuestions() {
+            try {
+                const rawQuestions = await loadQuestionSource();
+                allQuestions = normalizeQuestions(rawQuestions);
+                populateCategorySelect(allQuestions);
+
+                console.log(`Domande caricate: ${allQuestions.length}`);
+            } catch (error) {
+                console.error('Errore nel caricamento domande:', error);
+                showError('Errore nel caricamento delle domande. Uso dati di esempio.');
+                loadSampleQuestions();
+                populateCategorySelect([], DEFAULT_CATEGORIES);
+            }
+        }
+
+        async function loadQuestionSource() {
+            // Il JSON e' la sorgente primaria: se viene aggiornato, anche i conteggi categoria si aggiornano.
+            const candidatePaths = [
+                './data/737_questions.json',
+                './data/7373_questions.json',
+                './data/7373_question.json'
+            ];
+
+            for (const path of candidatePaths) {
+                try {
+                    const response = await fetch(path, { cache: 'no-store' });
+                    if (response.ok) {
+                        const rawQuestions = await response.json();
+                        if (Array.isArray(rawQuestions) && rawQuestions.length > 0) {
+                            console.log(`Domande caricate da JSON: ${rawQuestions.length}`);
+                            return rawQuestions;
+                        }
+                    }
+                } catch (fetchError) {
+                    console.warn(`Impossibile leggere ${path}:`, fetchError);
+                }
+            }
+
+            if (Array.isArray(window.B737_QUESTIONS) && window.B737_QUESTIONS.length > 0) {
+                console.log(`Domande caricate da script locale: ${window.B737_QUESTIONS.length}`);
+                return window.B737_QUESTIONS;
+            }
+
+            throw new Error('Impossibile caricare il dataset delle domande');
+        }
+
+        function normalizeQuestions(rawQuestions) {
+            const answerMap = { '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
+            let lastKnownCategory = '';
+
+            return rawQuestions.map(q => {
+                const normalizedCorrect = String(q.risposta_corretta || '').trim();
+                const normalizedCategory = String(q.categoria || '').replace(/\s+/g, ' ').trim();
+                const resolvedCategory = normalizedCategory || lastKnownCategory || 'Senza categoria';
+
+                if (normalizedCategory) {
+                    lastKnownCategory = normalizedCategory;
+                }
+
+                return {
+                    id: q.id,
+                    question_text: q.domanda,
+                    option_a: q.risposta1,
+                    option_b: q.risposta2,
+                    option_c: q.risposta3,
+                    option_d: q.risposta4,
+                    correct_answer: answerMap[normalizedCorrect] || 'A',
+                    category: resolvedCategory
+                };
+            });
+        }
+
+        function populateCategorySelect(questions, fallbackCategories = []) {
+            const container = document.getElementById('categoriesContainer');
+            const categoryCounts = questions.reduce((acc, q) => {
+                const key = String(q.category || '').trim();
+                if (!key) return acc;
+                acc[key] = (acc[key] || 0) + 1;
+                return acc;
+            }, {});
+            const uniqueCategories = [...new Set(questions.map(q => q.category).filter(Boolean))];
+            const onlyNumericCategories =
+                uniqueCategories.length > 0 && uniqueCategories.every(c => /^\d+$/.test(String(c).trim()));
+            const categories =
+                uniqueCategories.length > 0 && !onlyNumericCategories
+                    ? buildOrderedCategories(uniqueCategories)
+                    : fallbackCategories;
+
+            container.innerHTML = '';
+
+            categories.forEach(category => {
+                const label = document.createElement('label');
+                label.className = 'checkbox-item';
+
+                const input = document.createElement('input');
+                input.type = 'checkbox';
+                input.name = 'category';
+                input.value = category;
+
+                const count = categoryCounts[category] || 0;
+                label.appendChild(input);
+                label.appendChild(document.createTextNode(` ${category} (${count})`));
+                container.appendChild(label);
+            });
+        }
+
+        function buildOrderedCategories(categories) {
+            const normalizedDefaults = DEFAULT_CATEGORIES.filter(category => categories.includes(category));
+            const extraCategories = categories
+                .filter(category => !DEFAULT_CATEGORIES.includes(category))
+                .sort((a, b) => a.localeCompare(b, 'it'));
+
+            return [...normalizedDefaults, ...extraCategories];
+        }
+
+        function loadSampleQuestions() {
+            // Dati di esempio se il JSON non è disponibile
+            allQuestions = [
+                {
+                    question_text: "1. Which statement is correct regarding EMER EXIT LIGHTS switch position?",
+                    option_a: "The OFF position prevents emergency light system operation if the aeroplane electrical power fails or is turned off",
+                    option_b: "The ARMED position illuminates all emergency lights if AC bus n°1 fails",
+                    option_c: "The ON position illuminates only the emergency lights in the galleys",
+                    option_d: "All of the above",
+                    correct_answer: "A",
+                    category: "Aeroplane General"
+                },
+                {
+                    question_text: "2. The Oxygen Mask Release Lever when squeezed and pulled:",
+                    option_a: "Lock the mask in their stowage boxes",
+                    option_b: "Activate the oxygen and microphone when the stowage box door opens",
+                    option_c: "Inflate the mask harness when the left lever is squeezed",
+                    option_d: "None of the above",
+                    correct_answer: "B",
+                    category: "Air system"
+                },
+                {
+                    question_text: "3. Serving of the water system is?",
+                    option_a: "From an exterior panel located on the aft bottom right side of the aft fuselage",
+                    option_b: "Requires DC power",
+                    option_c: "Gravity fed from an external sources",
+                    option_d: "All statements are correct",
+                    correct_answer: "A",
+                    category: "Electrical"
+                }
+            ];
+        }
+
+        function startQuiz() {
+            const name = document.getElementById('pilotName').value.trim();
+            const selectedCheckboxes = document.querySelectorAll('input[name="category"]:checked');
+            const selectedCategories = Array.from(selectedCheckboxes).map(cb => cb.value);
+            const selectedMode = document.querySelector('input[name="quizMode"]:checked')?.value || 'study';
+            const examQuestionCountInput = document.getElementById('examQuestionCount');
+            const examQuestionCount = parseInt(examQuestionCountInput.value, 10);
+
+            if (!name) {
+                showError('Per favore, inserisci il tuo nome');
+                return;
+            }
+
+            if (selectedCategories.length === 0) {
+                showError('Seleziona almeno una categoria per iniziare il quiz');
+                return;
+            }
+
+            if (selectedMode === 'exam' && (!Number.isInteger(examQuestionCount) || examQuestionCount < 1)) {
+                showError('Inserisci un numero di domande valido per EXAM MODE');
+                return;
+            }
+
+            pilotName = name;
+            selectedCategory = selectedCategories.length > 0 ? selectedCategories.join(', ') : 'Tutte';
+            quizMode = selectedMode;
+            requestedQuestionCount = selectedMode === 'exam' ? examQuestionCount : null;
+            currentQuestionIndex = 0;
+            selectedAnswers = {};
+            quizStartTime = new Date();
+
+            // Filtra domande per categoria
+            let questionsToUse = [...allQuestions];
+            if (selectedCategories.length > 0) {
+                questionsToUse = questionsToUse.filter(q => selectedCategories.includes(q.category));
+            }
+
+            // Controlla disponibilità domande
+            if (questionsToUse.length === 0) {
+                showError('Nessuna domanda disponibile per le categorie selezionate');
+                return;
+            }
+
+            if (quizMode === 'exam') {
+                const maxAvailable = questionsToUse.length;
+                const wantedCount = Math.min(requestedQuestionCount, maxAvailable);
+                if (requestedQuestionCount > maxAvailable) {
+                    showError(`Domande richieste ridotte a ${maxAvailable} (massimo disponibile).`);
+                }
+                quizQuestions = buildBalancedExam(questionsToUse, selectedCategories, wantedCount);
+            } else {
+                // In study mode usa tutto il set selezionato, in ordine casuale.
+                quizQuestions = [...questionsToUse].sort(() => Math.random() - 0.5);
+            }
+
+            // Nascondi home, mostra quiz
+            document.getElementById('homeScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            document.getElementById('resultsScreen').style.display = 'none';
+
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            if (currentQuestionIndex >= quizQuestions.length) {
+                completeQuiz();
+                return;
+            }
+
+            const question = quizQuestions[currentQuestionIndex];
+            const progress = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
+
+            // Aggiorna progress
+            document.getElementById('questionNumber').textContent = currentQuestionIndex + 1;
+            document.getElementById('totalQuestions').textContent = quizQuestions.length;
+            document.getElementById('answeredCount').textContent = 
+                `Risposte: ${Object.keys(selectedAnswers).length}/${quizQuestions.length}`;
+            document.getElementById('progressPercent').textContent = Math.round(progress) + '%';
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            // Mostra la domanda
+            document.getElementById('questionText').textContent = question.question_text;
+            resetStudyFeedback();
+
+            // Crea le opzioni
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            const options = ['option_a', 'option_b', 'option_c', 'option_d'];
+            const letters = ['A', 'B', 'C', 'D'];
+
+            options.forEach((opt, index) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                if (selectedAnswers[currentQuestionIndex] === letters[index]) {
+                    div.classList.add('selected');
+                }
+                div.textContent = `${letters[index]}) ${question[opt] || '—'}`;
+                div.onclick = () => selectAnswer(letters[index], div);
+                container.appendChild(div);
+            });
+
+            if (quizMode === 'study' && selectedAnswers[currentQuestionIndex]) {
+                applyStudyFeedbackForCurrentQuestion();
+            }
+
+            // Aggiorna bottoni
+            document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+            document.getElementById('nextBtn').style.display = 
+                currentQuestionIndex < quizQuestions.length - 1 ? 'block' : 'none';
+            document.getElementById('completeBtn').style.display = 
+                currentQuestionIndex === quizQuestions.length - 1 ? 'block' : 'none';
+        }
+
+        function selectAnswer(letter, element) {
+            selectedAnswers[currentQuestionIndex] = letter;
+            
+            // Aggiorna stile
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+
+            if (quizMode === 'study') {
+                applyStudyFeedbackForCurrentQuestion();
+            }
+
+            // Aggiorna contatore
+            document.getElementById('answeredCount').textContent = 
+                `Risposte: ${Object.keys(selectedAnswers).length}/${quizQuestions.length}`;
+        }
+
+        function applyStudyFeedbackForCurrentQuestion() {
+            const question = quizQuestions[currentQuestionIndex];
+            const selected = selectedAnswers[currentQuestionIndex];
+            const feedbackEl = document.getElementById('studyFeedback');
+            const optionEls = document.querySelectorAll('.option');
+            const letters = ['A', 'B', 'C', 'D'];
+
+            optionEls.forEach((opt, index) => {
+                const letter = letters[index];
+                opt.classList.remove('correct', 'incorrect');
+
+                if (letter === question.correct_answer) {
+                    opt.classList.add('correct');
+                }
+
+                if (selected === letter && selected !== question.correct_answer) {
+                    opt.classList.add('incorrect');
+                }
+            });
+
+            feedbackEl.style.display = 'block';
+            feedbackEl.classList.remove('correct', 'incorrect');
+
+            if (selected === question.correct_answer) {
+                feedbackEl.classList.add('correct');
+                feedbackEl.textContent = `Corretto. Risposta giusta: ${question.correct_answer}`;
+            } else {
+                feedbackEl.classList.add('incorrect');
+                feedbackEl.textContent = `Risposta corretta: ${question.correct_answer}`;
+            }
+        }
+
+        function resetStudyFeedback() {
+            const feedbackEl = document.getElementById('studyFeedback');
+            feedbackEl.style.display = 'none';
+            feedbackEl.classList.remove('correct', 'incorrect');
+            feedbackEl.textContent = '';
+        }
+
+        function buildBalancedExam(questions, categories, targetCount) {
+            const grouped = {};
+            categories.forEach(category => {
+                grouped[category] = [];
+            });
+
+            questions.forEach(question => {
+                if (!grouped[question.category]) {
+                    grouped[question.category] = [];
+                }
+                grouped[question.category].push(question);
+            });
+
+            Object.keys(grouped).forEach(category => {
+                grouped[category] = grouped[category].sort(() => Math.random() - 0.5);
+            });
+
+            const activeCategories = Object.keys(grouped).filter(category => grouped[category].length > 0);
+            if (activeCategories.length === 0) {
+                return [];
+            }
+
+            const allocation = {};
+            activeCategories.forEach(category => {
+                allocation[category] = 0;
+            });
+
+            const basePerCategory = Math.floor(targetCount / activeCategories.length);
+            let assigned = 0;
+
+            activeCategories.forEach(category => {
+                const amount = Math.min(basePerCategory, grouped[category].length);
+                allocation[category] = amount;
+                assigned += amount;
+            });
+
+            let remaining = targetCount - assigned;
+            const categoriesByAvailability = [...activeCategories].sort(
+                (a, b) => (grouped[b].length - allocation[b]) - (grouped[a].length - allocation[a])
+            );
+
+            while (remaining > 0) {
+                let addedThisRound = false;
+                for (const category of categoriesByAvailability) {
+                    const availableLeft = grouped[category].length - allocation[category];
+                    if (availableLeft > 0 && remaining > 0) {
+                        allocation[category] += 1;
+                        remaining -= 1;
+                        addedThisRound = true;
+                    }
+                }
+
+                if (!addedThisRound) {
+                    break;
+                }
+            }
+
+            const selected = [];
+            activeCategories.forEach(category => {
+                selected.push(...grouped[category].slice(0, allocation[category]));
+            });
+
+            return selected.sort(() => Math.random() - 0.5);
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion();
+                document.querySelector('.quiz-screen').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion();
+                document.querySelector('.quiz-screen').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function completeQuiz() {
+            // Calcola il punteggio
+            let score = 0;
+            quizQuestions.forEach((q, index) => {
+                if (selectedAnswers[index] === q.correct_answer) {
+                    score++;
+                }
+            });
+
+            const percentage = Math.round((score / quizQuestions.length) * 100);
+            const passed = percentage >= 70;
+
+            // Mostra results
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultsScreen').style.display = 'block';
+
+            document.getElementById('scoreDisplay').textContent = score;
+            document.getElementById('scoreTotalDisplay').textContent = `di ${quizQuestions.length}`;
+            document.getElementById('percentageDisplay').textContent = `${percentage}%`;
+
+            const statusEl = document.getElementById('statusDisplay');
+            if (passed) {
+                statusEl.textContent = '✅ SUPERATO';
+                statusEl.className = 'status passed';
+            } else {
+                statusEl.textContent = '❌ NON SUPERATO';
+                statusEl.className = 'status failed';
+            }
+
+            document.getElementById('resultPilotName').textContent = pilotName;
+            const modeLabel = quizMode === 'exam'
+                ? `EXAM MODE (${quizQuestions.length} domande)`
+                : 'STUDY MODE';
+            document.getElementById('resultCategory').textContent = `${selectedCategory || 'Tutte'} | ${modeLabel}`;
+            document.getElementById('resultDateTime').textContent = new Date().toLocaleString('it-IT');
+            document.getElementById('resultEvaluation').textContent = 
+                passed ? 'Hai superato il test' : 'Riprova per superare il 70%';
+            renderQuestionReview();
+
+            // Salva nel localStorage
+            const result = {
+                pilotName,
+                score,
+                total: quizQuestions.length,
+                percentage,
+                passed,
+                date: new Date().toISOString()
+            };
+            
+            let results = JSON.parse(localStorage.getItem('quizResults') || '[]');
+            results.push(result);
+            localStorage.setItem('quizResults', JSON.stringify(results));
+
+            // Invia anche il risultato a Google Sheets (se configurato).
+            sendResultToGoogleSheet(result);
+
+            console.log('Risultato salvato:', result);
+        }
+
+        function renderQuestionReview() {
+            const reviewListEl = document.getElementById('reviewList');
+            if (!reviewListEl) {
+                return;
+            }
+
+            const letterToOptionKey = {
+                A: 'option_a',
+                B: 'option_b',
+                C: 'option_c',
+                D: 'option_d'
+            };
+
+            reviewListEl.innerHTML = '';
+
+            quizQuestions.forEach((question, index) => {
+                const selected = selectedAnswers[index] || null;
+                const correct = question.correct_answer;
+                const isCorrect = selected === correct;
+                const isUnanswered = !selected;
+
+                let statusClass = 'incorrect';
+                let statusLabel = 'SBAGLIATA';
+
+                if (isUnanswered) {
+                    statusClass = 'unanswered';
+                    statusLabel = 'NON RISPOSTA';
+                } else if (isCorrect) {
+                    statusClass = 'correct';
+                    statusLabel = 'GIUSTA';
+                }
+
+                const selectedText = selected
+                    ? `${selected}) ${question[letterToOptionKey[selected]] || '—'}`
+                    : 'Non risposta';
+                const correctText = `${correct}) ${question[letterToOptionKey[correct]] || '—'}`;
+
+                const item = document.createElement('div');
+                item.className = `review-item ${statusClass}`;
+                item.innerHTML = `
+                    <div class="review-question">${index + 1}. ${escapeHtml(question.question_text || '')}</div>
+                    <div class="review-meta"><strong>La tua risposta:</strong> ${escapeHtml(selectedText)}</div>
+                    <div class="review-meta"><strong>Risposta corretta:</strong> ${escapeHtml(correctText)}</div>
+                    <span class="review-status ${statusClass}">${statusLabel}</span>
+                `;
+
+                reviewListEl.appendChild(item);
+            });
+        }
+
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        async function sendResultToGoogleSheet(result) {
+            if (!GOOGLE_SHEET_WEBAPP_URL) {
+                console.warn('Google Sheets non configurato: imposta GOOGLE_SHEET_WEBAPP_URL.');
+                return;
+            }
+
+            const payload = {
+                ...result,
+                selectedCategory,
+                answered: Object.keys(selectedAnswers).length,
+                quizMode,
+                requestedQuestionCount,
+                durationSeconds: quizStartTime
+                    ? Math.round((Date.now() - quizStartTime.getTime()) / 1000)
+                    : null,
+                submittedAt: new Date().toISOString(),
+                source: 'b737-quiz-web'
+            };
+
+            try {
+                await fetch(GOOGLE_SHEET_WEBAPP_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                console.log('Risultato inviato a Google Sheets.');
+            } catch (error) {
+                console.error('Errore invio Google Sheets:', error);
+            }
+        }
+
+        function returnHome() {
+            document.getElementById('homeScreen').style.display = 'block';
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultsScreen').style.display = 'none';
+            document.getElementById('pilotName').value = '';
+            document.querySelector('input[name="quizMode"][value="study"]').checked = true;
+            document.getElementById('examQuestionCount').value = '30';
+            updateModeUI();
+            deselectAllCategories();
+            document.querySelector('.error').style.display = 'none';
+            quizQuestions = [];
+            resetStudyFeedback();
+        }
+
+        function selectAllCategories() {
+            const checkboxes = document.querySelectorAll('input[name="category"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = true;
+            });
+        }
+
+        function deselectAllCategories() {
+            const checkboxes = document.querySelectorAll('input[name="category"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+        }
+
+        function showError(message) {
+            const errorBox = document.getElementById('errorBox');
+            errorBox.textContent = message;
+            errorBox.style.display = 'block';
+            setTimeout(() => {
+                errorBox.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
