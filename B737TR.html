@@ -884,7 +884,7 @@
                 <div class="welcome-section">
                     <div class="tagline">Welcome to</div>
                     <h1>B737 Type Rating</h1>
-                    <div class="authors">By pilots Eligio Vescono &amp; Ares Luciani</div>
+                    <div class="authors">By pilots Eligio Vescovo &amp; Ares Luciani</div>
                 </div>
 
                 <div class="form-card">
@@ -1470,7 +1470,7 @@
             });
 
             const percentage = Math.round((score / quizQuestions.length) * 100);
-            const passed = percentage >= 70;
+            const passed = percentage >= 75;
 
             // Mostra results
             document.getElementById('quizScreen').style.display = 'none';
@@ -1496,7 +1496,7 @@
             document.getElementById('resultCategory').textContent = `${selectedCategory || 'Tutte'} | ${modeLabel}`;
             document.getElementById('resultDateTime').textContent = new Date().toLocaleString('it-IT');
             document.getElementById('resultEvaluation').textContent = 
-                passed ? 'Hai superato il test' : 'Riprova per superare il 70%';
+                passed ? 'Hai superato il test' : 'Riprova per superare il 75%';
             renderQuestionReview();
 
             // Salva nel localStorage
